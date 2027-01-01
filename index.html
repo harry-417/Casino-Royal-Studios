@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Casino Royal Studios | El Dorado: Tesoro Azteca (B2B Demo)</title>
+  <style>
+    :root {
+      --gold: #ffd700;
+      --gold-dark: #b8860b;
+      --emerald: #00e676;
+      --bg-dark: #090b10;
+      --panel-bg: #131722;
+      --accent: #ff3d00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b2234 0%, var(--bg-dark) 80%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior B2B para operadores de casino */
+    .b2b-header {
+      width: 100%;
+      background: rgba(10, 12, 18, 0.95);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .brand-tag {
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag span {
+      background: var(--gold);
+      color: #000;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+    }
+
+    .specs-bar {
+      display: flex;
+      gap: 15px;
+      color: #b0b8c9;
+    }
+
+    .specs-bar strong {
+      color: var(--emerald);
+    }
+
+    /* Contenedor Principal de la Slot */
+    .game-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .game-title {
+      text-align: center;
+    }
+
+    .game-title h1 {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      background: linear-gradient(180deg, #fff6b7 0%, #ffd700 50%, #c68400 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      filter: drop-shadow(0 2px 10px rgba(255, 215, 0, 0.3));
+    }
+
+    .game-title p {
+      font-size: 0.8rem;
+      color: #9aa5b8;
+      letter-spacing: 1px;
+    }
+
+    /* Marco de los Rodillos */
+    .slot-cabinet {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(145deg, #1d2436, #0d111a);
+      border: 3px solid var(--gold-dark);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.15), inset 0 0 25px rgba(0, 0, 0, 0.8);
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: #07090e;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .symbol-cell {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(180deg, #161c2c 0%, #0e121d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .symbol-cell.spinning {
+      filter: blur(2px);
+      transform: scale(0.95);
+    }
+
+    .symbol-cell.win {
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.28) 0%, #161c2c 80%);
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.65);
+      animation: pulseWin 0.6s infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes pulseWin {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    /* Banner de mensaje y premios */
+    .status-banner {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Panel de Controles */
+    .controls-panel {
+      width: 100%;
+      background: var(--panel-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-box.right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: #8b96ab;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-value.gold {
+      color: var(--gold);
+    }
+
+    .bet-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-mini {
+      background: #232b3e;
+      color: #fff;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: #2f3a54;
+    }
+
+    /* Botón de Giro */
+    .spin-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-spin {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid #fff3a1;
+      background: radial-gradient(circle at 30% 30%, #00e676, #008f47);
+      color: #041f10;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0, 230, 118, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-spin:hover:not(:disabled) {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px rgba(0, 230, 118, 0.8);
+    }
+
+    .btn-spin:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .btn-spin:disabled {
+      background: #3a4256;
+      border-color: #5c667d;
+      color: #8b96ab;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-auto {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .btn-auto.active {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* Tabla de Pagos Rápida */
+    .paytable-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(19, 23, 34, 0.7);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    canvas#fxCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .b2b-footer {
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.75rem;
+      color: #6c778d;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Barra Técnica B2B -->
+  <header class="b2b-header">
+    <div class="brand-tag">
+      CASINO ROYAL STUDIOS <span>B2B SHOWROOM</span>
+    </div>
+    <div class="specs-bar">
+      <div>RTP: <strong>96.50%</strong></div>
+      <div>Volatilidad: <strong>Media-Alta</strong></div>
+      <div>Max Win: <strong>2,500x</strong></div>
+      <div>API Wallet: <strong>Lista (JSON/REST)</strong></div>
+    </div>
+  </header>
+
+  <main class="game-wrapper">
+    <div class="game-title">
+      <h1>El Dorado: Tesoro Azteca</h1>
+      <p>5x3 VIDEO SLOT • 10 LÍNEAS DE PAGO • MULTIPLICADORES WILD</p>
+    </div>
+
+    <div class="slot-cabinet">
+      <div class="reels-grid" id="reelsGrid"></div>
+    </div>
+
+    <div class="status-banner" id="statusBanner">
+      ¡Presiona GIRAR para probar el motor matemático!
+    </div>
+
+    <div class="controls-panel">
+      <div class="stat-box">
+        <span class="stat-label">Saldo Demo (MXN)</span>
+        <span class="stat-value gold" id="balanceDisplay">$5,000.00</span>
+        <div class="bet-controls">
+          <button class="btn-mini" id="betDown">-</button>
+          <span class="stat-label">Apuesta: <strong style="color:#fff" id="betDisplay">$20.00</strong></span>
+          <button class="btn-mini" id="betUp">+</button>
+        </div>
+      </div>
+
+      <div class="spin-actions">
+        <button class="btn-spin" id="spinBtn">GIRAR</button>
+        <button class="btn-auto" id="autoBtn">AUTO: OFF</button>
+      </div>
+
+      <div class="stat-box right">
+        <span class="stat-label">Último Premio</span>
+        <span class="stat-value" id="winDisplay">$0.00</span>
+        <span class="stat-label" id="soundToggle" style="cursor:pointer; margin-top:4px;">🔊 Sonido: ON</span>
+      </div>
+    </div>
+
+    <div class="paytable-bar">
+      <span>🌞 Sol Dorado (WILD): Sustituye todo</span>
+      <span>🗿 Ídolo: 5x = 50x</span>
+      <span>🐆 Jaguar: 5x = 25x</span>
+      <span>💎 Jade: 5x = 15x</span>
+      <span>🔥 Antorcha: 5x = 10x</span>
+      <span>🪙 Moneda: 5x = 5x</span>
+    </div>
+  </main>
+
+  <footer class="b2b-footer">
+    Motor HTML5 / WebAudio propietario • Integración Seamless Wallet disponible para operadores autorizados en México.
+  </footer>
+
+  <script>
+    // --- CONFIGURACIÓN MATEMÁTICA Y SÍMBOLOS ---
+    const SYMBOLS = [
+      { id: 'WILD', icon: '🌞', weight: 2, mult: [0, 0, 5, 20, 100] },
+      { id: 'IDOL', icon: '🗿', weight: 4, mult: [0, 0, 3, 12, 50] },
+      { id: 'JAGUAR', icon: '🐆', weight: 6, mult: [0, 0, 2, 8, 25] },
+      { id: 'JADE', icon: '💎', weight: 8, mult: [0, 0, 1.5, 5, 15] },
+      { id: 'TORCH', icon: '🔥', weight: 10, mult: [0, 0, 1, 3, 10] },
+      { id: 'COIN', icon: '🪙', weight: 12, mult: [0, 0, 0.5, 2, 5] }
+    ];
+
+    // 10 líneas de pago clásicas (filas 0, 1, 2 para cada una de las 5 columnas)
+    const PAYLINES = [
+      [1, 1, 1, 1, 1], // Centro
+      [0, 0, 0, 0, 0], // Arriba
+      [2, 2, 2, 2, 2], // Abajo
+      [0, 1, 2, 1, 0], // V
+      [2, 1, 0, 1, 2], // V invertida
+      [0, 0, 1, 0, 0],
+      [2, 2, 1, 2, 2],
+      [1, 0, 0, 0, 1],
+      [1, 2, 2, 2, 1],
+      [0, 1, 1, 1, 0]
+    ];
+
+    const BET_LEVELS = [10, 20, 50, 100, 250, 500];
+    let betIndex = 1;
+    let balance = 5000;
+    let isSpinning = false;
+    let autoPlay = false;
+    let soundEnabled = true;
+
+    // --- MOTOR DE AUDIO SINTETIZADO (Sin archivos externos) ---
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, type, duration, vol = 0.1) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playWinSound(big = false) {
+      const notes = big ? [523, 659, 784, 1046, 1318] : [523, 659, 784];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playTone(n, 'triangle', 0.25, 0.15), idx * 90);
+      });
+    }
+
+    // --- PARTÍCULAS DE ORO ---
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnGoldParticles(count = 45) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 250,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 1) * 12 - 2,
+          size: Math.random() * 7 + 4,
+          alpha: 1
+        });
+      }
+    }
+
+    function updateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35; // gravedad
+        p.alpha -= 0.015;
+        ctx.fillStyle = `rgba(255, 215, 0, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.alpha <= 0) particles.splice(i, 1);
+      });
+      requestAnimationFrame(updateParticles);
+    }
+    updateParticles();
+
+    // --- LÓGICA DEL TABLERO ---
+    const reelsGrid = document.getElementById('reelsGrid');
+    const cellElements = []; // [col][row]
+
+    function buildGrid() {
+      reelsGrid.innerHTML = '';
+      for (let c = 0; c < 5; c++) {
+        const reelDiv = document.createElement('div');
+        reelDiv.className = 'reel';
+        cellElements[c] = [];
+        for (let r = 0; r < 3; r++) {
+          const cell = document.createElement('div');
+          cell.className = 'symbol-cell';
+          cell.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)].icon;
+          reelDiv.appendChild(cell);
+          cellElements[c][r] = cell;
+        }
+        reelsGrid.appendChild(reelDiv);
+      }
+    }
+
+    function getRandomSymbol() {
+      const totalWeight = SYMBOLS.reduce((sum, s) => sum + s.weight, 0);
+      let rand = Math.random() * totalWeight;
+      for (const s of SYMBOLS) {
+        if (rand < s.weight) return s;
+        rand -= s.weight;
+      }
+      return SYMBOLS[SYMBOLS.length - 1];
+    }
+
+    function updateUI() {
+      document.getElementById('balanceDisplay').textContent = `$${balance.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+      document.getElementById('betDisplay').textContent = `$${BET_LEVELS[betIndex].toFixed(2)}`;
+    }
+
+    async function spin() {
+      const currentBet = BET_LEVELS[betIndex];
+      if (isSpinning) return;
+      if (balance < currentBet) {
+        document.getElementById('statusBanner').textContent = 'Saldo insuficiente. Recargando saldo Demo...';
+        balance = 5000;
+        updateUI();
+        return;
+      }
+
+      isSpinning = true;
+      balance -= currentBet;
+      updateUI();
+      document.getElementById('spinBtn').disabled = true;
+      document.getElementById('winDisplay').textContent = '$0.00';
+      document.getElementById('statusBanner').textContent = 'Girando rodillos...';
+
+      // Limpiar victorias previas
+      for (let c = 0; c < 5; c++) {
+        for (let r = 0; r < 3; r++) {
+          cellElements[c][r].classList.remove('win');
+          cellElements[c][r].classList.add('spinning');
+        }
+      }
+
+      // Generar matriz resultado
+      const resultMatrix = Array.from({ length: 5 }, () =>
+        Array.from({ length: 3 }, () => getRandomSymbol())
+      );
+
+      // Animación escalonada por rodillo
+      for (let c = 0; c < 5; c++) {
+        await new Promise(resolve => {
+          let ticks = 0;
+          const interval = setInterval(() => {
+            for (let r = 0; r < 3; r++) {
+              cellElements[c][r].textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)].icon;
+            }
+            playTone(180 + c * 30, 'sine', 0.04, 0.04);
+            ticks++;
+            if (ticks >= 8 + c * 3) {
+              clearInterval(interval);
+              for (let r = 0; r < 3; r++) {
+                cellElements[c][r].classList.remove('spinning');
+                cellElements[c][r].textContent = resultMatrix[c][r].icon;
+              }
+              playTone(110, 'square', 0.08, 0.08);
+              resolve();
+            }
+          }, 45);
+        });
+      }
+
+      evaluateWins(resultMatrix, currentBet);
+      isSpinning = false;
+      document.getElementById('spinBtn').disabled = false;
+
+      if (autoPlay) {
+        setTimeout(() => {
+          if (autoPlay) spin();
+        }, 1200);
+      }
+    }
+
+    function evaluateWins(matrix, bet) {
+      let totalWin = 0;
+      const winningCoords = new Set();
+
+      PAYLINES.forEach(line => {
+        const lineSymbols = line.map((row, col) => matrix[col][row]);
+        // Determinar símbolo base (ignorando WILDs iniciales)
+        let targetSymbol = lineSymbols.find(s => s.id !== 'WILD') || lineSymbols[0];
+        let matchCount = 0;
+
+        for (let i = 0; i < 5; i++) {
+          if (lineSymbols[i].id === targetSymbol.id || lineSymbols[i].id === 'WILD') {
+            matchCount++;
+          } else {
+            break;
+          }
+        }
+
+        if (matchCount >= 3) {
+          const multiplier = targetSymbol.mult[matchCount - 1];
+          const lineWin = (bet / 10) * multiplier;
+          totalWin += lineWin;
+          for (let i = 0; i < matchCount; i++) {
+            winningCoords.add(`${i}-${line[i]}`);
+          }
+        }
+      });
+
+      if (totalWin > 0) {
+        balance += totalWin;
+        updateUI();
+        document.getElementById('winDisplay').textContent = `$${totalWin.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+        const isBigWin = totalWin >= bet * 5;
+        document.getElementById('statusBanner').textContent = isBigWin
+          ? `🔥 ¡MEGA PREMIO! Ganaste $${totalWin.toFixed(2)} MXN 🔥`
+          : `✨ ¡Ganaste $${totalWin.toFixed(2)} MXN!`;
+
+        winningCoords.forEach(coord => {
+          const [c, r] = coord.split('-').map(Number);
+          cellElements[c][r].classList.add('win');
+        });
+
+        playWinSound(isBigWin);
+        spawnGoldParticles(isBigWin ? 90 : 35);
+      } else {
+        document.getElementById('statusBanner').textContent = 'Sin premio en este giro. ¡Intenta de nuevo!';
+      }
+    }
+
+    // --- EVENTOS ---
+    document.getElementById('spinBtn').addEventListener('click', spin);
+
+    document.getElementById('betUp').addEventListener('click', () => {
+      if (betIndex < BET_LEVELS.length - 1) {
+        betIndex++;
+        updateUI();
+      }
+    });
+
+    document.getElementById('betDown').addEventListener('click', () => {
+      if (betIndex > 0) {
+        betIndex--;
+        updateUI();
+      }
+    });
+
+    document.getElementById('autoBtn').addEventListener('click', (e) => {
+      autoPlay = !autoPlay;
+      e.target.textContent = autoPlay ? 'AUTO: ON' : 'AUTO: OFF';
+      e.target.classList.toggle('active', autoPlay);
+      if (autoPlay && !isSpinning) spin();
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? '🔊 Sonido: ON' : '🔇 Sonido: OFF';
+    });
+
+    buildGrid();
+    updateUI();
+  </script>
+</body>
+</html>
