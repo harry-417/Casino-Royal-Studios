@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casino Royal Studios | Proveedor B2B de Juegos iGaming</title>
+  <style>
+    :root {
+      --gold: #ffd700;
+      --gold-dark: #b8860b;
+      --emerald: #00e676;
+      --bg-dark: #07090e;
+      --card-bg: #121723;
+      --border: rgba(255, 215, 0, 0.22);
+      --text-muted: #9aa5b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #192136 0%, var(--bg-dark) 65%);
+      color: #fff;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      background: var(--gold);
+      color: #000;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #00e676, #00a854);
+      color: #041f10;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 50px 20px 30px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid var(--gold-dark);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff6b7 0%, #ffd700 55%, #c68400 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(18, 23, 35, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill strong {
+      color: var(--emerald);
+      font-size: 1rem;
+      display: block;
+    }
+
+    /* Catálogo */
+    .catalog-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-banner {
+      height: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 3.4rem;
+    }
+
+    .banner-aztec {
+      background: radial-gradient(circle, #5e4400 0%, #171204 100%);
+    }
+
+    .banner-muertos {
+      background: radial-gradient(circle, #4a1259 0%, #120618 100%);
+    }
+
+    .banner-neon {
+      background: radial-gradient(circle, #004d40 0%, #061414 100%);
+    }
+
+    .status-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .tag-live {
+      background: var(--emerald);
+      color: #041f10;
+    }
+
+    .tag-soon {
+      background: rgba(255, 215, 0, 0.2);
+      color: var(--gold);
+      border: 1px solid var(--gold-dark);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .card-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .specs-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .specs-table span {
+      display: block;
+      color: var(--text-muted);
+    }
+
+    .specs-table strong {
+      color: var(--gold);
+      font-size: 0.88rem;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-play {
+      flex: 1;
+      background: linear-gradient(135deg, #ffd700, #c68400);
+      color: #000;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .btn-play.disabled {
+      background: #232b3e;
+      color: #7c879e;
+      cursor: not-allowed;
+    }
+
+    /* Sección API / Integración */
+    .api-box {
+      background: rgba(18, 23, 35, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 35px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .api-box h3 {
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .api-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .code-snippet {
+      background: #07090e;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #00e676;
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: #6c778d;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      CASINO ROYAL STUDIOS <span>B2B</span>
+    </div>
+    <a href="#contacto" class="nav-cta">Solicitar Integración API</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">SHOWROOM OFICIAL PARA OPERADORES • MÉXICO 2027</div>
+    <h1>Juegos HTML5 de Alto Rendimiento para tu Casino</h1>
+    <p>
+      Catálogo exclusivo de Video Slots optimizadas para dispositivos móviles, carga ultrarrápida con datos celulares y arquitectura lista para integración Seamless Wallet.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill"><strong>96.0% - 96.8%</strong>RTP Configurable</div>
+      <div class="stat-pill"><strong>&lt; 2 seg</strong>Carga en Móvil</div>
+      <div class="stat-pill"><strong>REST / JSON</strong>API Seamless Wallet</div>
+    </div>
+  </section>
+
+  <main class="catalog-section">
+    <h2 class="section-title">Catálogo de Títulos</h2>
+
+    <div class="games-grid">
+      <!-- Juego 1: En vivo -->
+      <article class="game-card">
+        <div class="card-banner banner-aztec">
+          <span class="status-tag tag-live">Demo Activa</span>
+          🌞🗿
+        </div>
+        <div class="card-body">
+          <h3>El Dorado: Tesoro Azteca</h3>
+          <p>Video Slot 5x3 de temática prehispánica con 10 líneas de pago, comodines Wild y efectos de partículas en tiempo real.</p>
+          <div class="specs-table">
+            <div><span>RTP</span><strong>96.50%</strong></div>
+            <div><span>Volatilidad</span><strong>Media-Alta</strong></div>
+            <div><span>Max Win</span><strong>2,500x</strong></div>
+          </div>
+          <div class="card-actions">
+            <a href="eldorado.html" class="btn-play">▶ Probar Demo en Vivo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Juego 2: Próximamente -->
+      <article class="game-card">
+        <div class="card-banner banner-muertos">
+          <span class="status-tag tag-soon">Próximo Lanzamiento</span>
+          💀🌺
+        </div>
+        <div class="card-body">
+          <h3>Noche de Muertos Fortune</h3>
+          <p>Slot en cascada inspirada en la tradición mexicana con multiplicadores progresivos y rondas de giros gratis.</p>
+          <div class="specs-table">
+            <div><span>RTP</span><strong>96.80%</strong></div>
+            <div><span>Volatilidad</span><strong>Alta</strong></div>
+            <div><span>Max Win</span><strong>5,000x</strong></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-play disabled" disabled>En Desarrollo</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Juego 3: Próximamente -->
+      <article class="game-card">
+        <div class="card-banner banner-neon">
+          <span class="status-tag tag-soon">Próximo Lanzamiento</span>
+          7️⃣💎
+        </div>
+        <div class="card-body">
+          <h3>777 Neon Deluxe</h3>
+          <p>Clásica tragamonedas de frutas y diamantes con estética cyberpunk neón, ideal para sesiones rápidas en celular.</p>
+          <div class="specs-table">
+            <div><span>RTP</span><strong>96.20%</strong></div>
+            <div><span>Volatilidad</span><strong>Media</strong></div>
+            <div><span>Max Win</span><strong>1,000x</strong></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-play disabled" disabled>En Desarrollo</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Sección técnica para dueños de casinos -->
+    <div class="api-box" id="contacto">
+      <div>
+        <h3>Integración Directa (Seamless Wallet)</h3>
+        <p>
+          Nuestros juegos se ejecutan vía iFrame seguro o WebView en apps Android/iOS. El operador mantiene el control total del saldo mediante 3 endpoints estándar: <strong>/balance</strong>, <strong>/bet</strong> y <strong>/win</strong>.
+        </p>
+        <br />
+        <p style="color:#fff;"><strong>¿Interesado en licenciar el catálogo?</strong></p>
+        <p>Contáctanos para acceso a sandbox y documentación técnica completa.</p>
+      </div>
+      <div class="code-snippet">
+POST /api/v1/wallet/bet
+{
+  "operator_id": "mx_partner_01",
+  "game_id": "el_dorado_azteca",
+  "player_id": "usr_98421",
+  "amount": 20.00,
+  "currency": "MXN"
+}
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2027 Casino Royal Studios • Showroom B2B • Todos los derechos reservados.
+  </footer>
+
+</body>
+</html>
